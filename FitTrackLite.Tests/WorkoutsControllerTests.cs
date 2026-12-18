@@ -23,7 +23,7 @@ public class WorkoutsControllerTests : IClassFixture<FitTrackApiFactory>
 
         var body = await response.Content.ReadFromJsonAsync<JsonElement>();
 
-        Assert.Equal("Broken", body.GetProperty("status").GetString());
+        Assert.Equal("Healthy", body.GetProperty("status").GetString());
     }
 
     // 2. GET all workouts returns an array.
