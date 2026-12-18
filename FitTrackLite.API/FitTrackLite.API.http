@@ -1,0 +1,51 @@
+@FitTrackLite.API_HostAddress = http://localhost:5174
+
+### Health check
+GET {{FitTrackLite.API_HostAddress}}/health
+Accept: application/json
+
+### Get all workouts
+GET {{FitTrackLite.API_HostAddress}}/api/workouts
+Accept: application/json
+
+### Create a workout (201 Created)
+POST {{FitTrackLite.API_HostAddress}}/api/workouts
+Content-Type: application/json
+
+{
+  "title": "Chest Day",
+  "date": "2026-12-16T10:00:00Z",
+  "durationMinutes": 60,
+  "notes": "Bench press"
+}
+
+### Create with invalid data: title is missing (400 Bad Request)
+POST {{FitTrackLite.API_HostAddress}}/api/workouts
+Content-Type: application/json
+
+{
+  "date": "2026-12-16T10:00:00Z",
+  "durationMinutes": 60
+}
+
+### Get workout by id (use the id returned by the POST above)
+GET {{FitTrackLite.API_HostAddress}}/api/workouts/1
+Accept: application/json
+
+### Get unknown workout (404 Not Found)
+GET {{FitTrackLite.API_HostAddress}}/api/workouts/999999
+Accept: application/json
+
+### Update a workout (200 OK)
+PUT {{FitTrackLite.API_HostAddress}}/api/workouts/1
+Content-Type: application/json
+
+{
+  "title": "Updated Chest Day",
+  "date": "2026-12-16T10:00:00Z",
+  "durationMinutes": 75,
+  "notes": "Bench press and flyes"
+}
+
+### Delete a workout (204 No Content)
+DELETE {{FitTrackLite.API_HostAddress}}/api/workouts/1
